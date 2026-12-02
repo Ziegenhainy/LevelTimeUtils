@@ -1,3 +1,7 @@
+# 1.0.0-beta.5
+- Added level timestamp field to pre-level settings
+- Added a toggle to stop the vanilla timestamp override on level completion
+
 # 1.0.0-beta.4
 - Fix time override button appearing on online levels
 
