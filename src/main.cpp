@@ -56,7 +56,7 @@ $on_mod(Loaded) {
 
 class $modify(HookedPlayLayer, PlayLayer) {
 	struct Fields {
-		int m_tempTimestamp = 0;
+		int m_completionTimestamp = 0;
 		bool m_override_timestamp = false;
 		int m_old_timestamp = -1;
 	};
@@ -79,7 +79,7 @@ class $modify(HookedPlayLayer, PlayLayer) {
 		m_fields->m_old_timestamp = m_level->m_timestamp;
 		PlayLayer::levelComplete();
 		m_fields->m_override_timestamp = false;
-		m_fields->m_tempTimestamp = m_gameState.m_currentProgress >> 1;
+		m_fields->m_completionTimestamp = m_gameState.m_currentProgress >> 1;
 		if (m_level->m_levelType == GJLevelType::Editor && overrideLeveltimeIds[m_level->m_autoBackupID]) m_level->m_timestamp = m_fields->m_old_timestamp;
 	}
 
@@ -93,8 +93,7 @@ class $modify(HookedPlayLayer, PlayLayer) {
 			[this](auto, bool btn2) {
 				if (btn2) {
 					log::info("{} {}", m_level->m_dontSave,m_level->m_savedTime);
-					m_fields->m_tempTimestamp = m_gameState.m_currentProgress >> 1;
-					m_level->m_timestamp = m_fields->m_tempTimestamp;
+					m_level->m_timestamp = m_fields->m_completionTimestamp != 0 ? m_fields->m_completionTimestamp : m_gameState.m_currentProgress >> 1;
 					m_fields->m_override_timestamp = true;
 				}
 		});
